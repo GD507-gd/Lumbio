@@ -7,6 +7,7 @@ export const metadata: Metadata = constructMetadata({
   canonical: "/about",
 });
 
+import Image from "next/image";
 import { PageHeader } from "@/components/layout/page-header";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations/fade-in";
 import { team, timeline, stats } from "@/data/content";
@@ -26,7 +27,16 @@ export default function AboutPage() {
         <div className="container-wide">
           <div className="grid gap-12 lg:grid-cols-2 items-center">
             <FadeIn>
-              <div className="aspect-[4/3] rounded-3xl gradient-mesh noise" />
+              <div className="overflow-hidden rounded-3xl border border-border-subtle bg-surface-1 p-2">
+                <Image
+                  src="/images/about/profile.jpg"
+                  alt="Godwin Donue Laroco"
+                  width={1200}
+                  height={900}
+                  className="aspect-[4/3] rounded-[1.25rem] object-cover"
+                  priority
+                />
+              </div>
             </FadeIn>
             <FadeIn direction="right">
               <h2 className="text-display-md mb-6">Newly established and focused on long-term relationships</h2>
